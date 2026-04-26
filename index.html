@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eGov Foundation – 20 Years of Digital Transformation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+:root {
+  --clr-navy:     #1a3060;
+  --clr-navy-mid: #2d4a8c;
+  --clr-teal:     #2bbdb6;
+  --clr-teal-dk:  #1e9a94;
+  --clr-orange:   #f5821f;
+  --clr-blue-mid: #1565c0;
+  --clr-body-txt: #444;
+  --clr-light-bg: #f0f6fb;
+  --clr-footer-bg:#ddeaf6;
+  --font-main:    'DM Sans', sans-serif;
+  --transition:   0.25s ease;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  color: var(--clr-body-txt);
+  margin: 0;
+  background: #fff;
+  overflow-x: hidden;
+}
+.top-bar {
+  background: #f0f8ff;
+  padding: 5px 0;
+  border-bottom: 1px solid #dce8f5;
+}
+
+.top-link {
+  color: var(--clr-teal);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.top-link:hover { color: var(--clr-navy); }
+
+.lang-selector {
+  font-size: 13px;
+  color: var(--clr-navy);
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.site-header {
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  z-index: 1000;
+  transition: box-shadow var(--transition);
+}
+
+#mainNav.scrolled {
+  box-shadow: 0 4px 20px rgba(26,48,96,0.10);
+}
+
+#mainNav {
+  padding: 12px 0;
+  background: transparent;
+}
+
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-e {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--clr-orange);
+  letter-spacing: -1px;
+  display: inline;
+}
+
+.brand-gov {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--clr-navy);
+  display: inline;
+}
+
+.brand-sub {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--clr-navy);
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+.nav-dd {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--clr-navy) !important;
+  padding: 8px 10px !important;
+  transition: color var(--transition);
+}
+.nav-dd:hover { color: var(--clr-teal) !important; }
+
+.nav-arrow {
+  font-size: 10px;
+  opacity: 0.6;
+  margin-left: 3px;
+}
+
+.nav-search-icon {
+  color: var(--clr-navy) !important;
+  font-size: 15px;
+}
+.hero-wrap {
+  background: linear-gradient(135deg, #f5faff 0%, #e8f4fc 60%, #d8edf8 100%);
+  padding: 60px 0 0;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner { min-height: 420px; }
+
+.hero-text-col { padding-bottom: 60px; }
+
+.hero-pre {
+  font-size: clamp(22px, 3vw, 30px);
+  color: var(--clr-navy);
+  font-weight: 400;
+  line-height: 1.35;
+  margin-bottom: 2px;
+}
+
+.hero-bold {
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 800;
+  color: var(--clr-navy);
+  margin-bottom: 22px;
+}
+
+.hero-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* Buttons */
+.btn-teal {
+  background: var(--clr-teal);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-main);
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-teal:hover {
+  background: var(--clr-teal-dk);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark-circle {
+  background: transparent;  
+  color: var(--clr-navy);
+  border: 2px solid var(--clr-navy);
+  border-radius: 50px;
+  padding: 10px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-main);
+  transition: all var(--transition);
+}
+.btn-outline-dark-circle:hover {
+  background: var(--clr-navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Hero image side */
+.hero-img-col {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-blue-wave {
+  position: absolute;
+  bottom: 0;
+  right: -40px;
+  width: 110%;
+  height: 85%;
+  background: linear-gradient(135deg, #2bbdb6 0%, #1a7ab8 50%, #0d5fa3 100%);
+  border-radius: 60% 0 0 60%;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.hero-people-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Birds */
+.hero-birds {
+  position: absolute;
+  top: 30px;
+  right: 60px;
+  z-index: 2;
+}
+.bird {
+  display: inline-block;
+  width: 14px;
+  height: 7px;
+  border-top: 2px solid #1a3060;
+  border-radius: 50% 50% 0 0;
+  margin: 2px;
+  transform: rotate(-10deg);
+}
+.b2 { transform: rotate(5deg) scale(0.75); }
+.b3 { transform: rotate(-15deg) scale(0.6); }
+
+/* ========================================
+   STATS BANNER
+   ======================================== */
+.stats-banner {
+  background: url('./images/hd_screen.jpg') center/cover no-repeat;
+  background-color: #1c1c2e;
+  padding: 80px 0 60px;
+  position: relative;
+}
+
+.stats-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10,10,30,0.82) 0%, rgba(10,10,30,0.55) 100%);
+}
+
+.stats-banner .container-xl { position: relative; z-index: 1; }
+
+.stat-big-num {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.stat-caption {
+  color: rgba(255,255,255,0.9);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.stat-sub-num {
+  color: #fff;
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.stat-sub-label {
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bold-section {
+  padding: 80px 0;
+  background: #fff;
+}
+
+.bold-card-wrap {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(26,48,96,0.08);
+  padding: 50px 40px;
+}
+
+.bold-pre {
+  font-size: 20px;
+  color: var(--clr-navy);
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.bold-heading {
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 800;
+  color: var(--clr-navy);
+  margin-bottom: 0;
+}
+
+.bold-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+}
+
+.bold-tab {
+  background: transparent;
+  border: 2px solid #ddd;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--clr-navy);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+}
+.bold-tab:hover {
+  border-color: var(--clr-teal);
+  color: var(--clr-teal);
+}
+.bold-tab.active {
+  background: var(--clr-navy-mid);
+  border-color: var(--clr-navy-mid);
+  color: #fff;
+}
+
+/* Impact cards */
+.impact-card {
+  border-radius: 16px;
+  padding: 24px 20px 0;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+.impact-card:hover { transform: translateY(-4px); }
+
+.impact-teal { background: var(--clr-teal); }
+.impact-blue { background: var(--clr-blue-mid); }
+
+.impact-num {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.impact-desc {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.btn-white-pill {
+  background: #fff;
+  color: var(--clr-navy);
+  border-radius: 50px;
+  padding: 7px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-main);
+  border: none;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-white-pill:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.impact-img-wrap {
+  margin-top: 16px;
+  margin-left: -4px;
+  margin-right: -4px;
+}
+.impact-img {
+  width: 100%;
+  border-radius: 0 0 12px 12px;
+  display: block;
+}
+
+/* ========================================
+   SUSTAINING CHANGE
+   ======================================== */
+.sustain-section {
+  padding: 90px 0 80px;
+  background: #fff;
+}
+
+.sustain-pre {
+  font-size: clamp(18px, 2.5vw, 26px);
+  color: var(--clr-navy);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.sustain-heading {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 800;
+  color: var(--clr-navy);
+  position: relative;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+/* Brush underline effect */
+.sustain-heading::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -3px;
+  height: 10px;
+  background: rgba(43,189,182,0.25);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.sustain-body {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.85;
+  max-width: 760px;
+  margin: 0 auto 30px;
+}
+.video-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f0f0f0;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(26,48,96,0.15);
+}
+
+.video-thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1);
+  transition: filter var(--transition);
+}
+.video-card:hover .video-thumb { filter: grayscale(0.3); }
+
+.video-quote {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  background: rgba(255,255,255,0.93);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--clr-blue-mid);
+  border-left: 3px solid var(--clr-blue-mid);
+  max-width: 75%;
+  line-height: 1.4;
+  border-radius: 0 8px 8px 0;
+}
+
+.quote-marks {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--clr-blue-mid);
+}
+
+.play-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 50%;
+  transform: translateY(50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d32f2f;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.play-btn:hover { background: #b71c1c; transform: translateY(50%) scale(1.1); }
+
+.btn-outline-about {
+  border: 2px solid #bbb;
+  border-radius: 50px;
+  padding: 11px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-main);
+  color: var(--clr-navy);
+  background: transparent;
+  transition: all var(--transition);
+}
+.btn-outline-about:hover {
+  border-color: var(--clr-navy);
+  background: var(--clr-navy);
+  color: #fff;
+}
+.digit-section {
+  background: var(--clr-navy);
+  padding: 80px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.digit-section::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 60px solid rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+.digit-left { padding-bottom: 80px; }
+
+.digit-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.digit-dots { display: flex; gap: 4px; }
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot-orange { background: #f5821f; }
+.dot-green  { background: #2ecc71; }
+.dot-blue   { background: #3498db; }
+.dot-red    { background: #e74c3c; }
+
+.digit-title-text {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.digit-sub-text {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  width: 100%;
+  margin-top: -4px;
+  padding-left: 24px;
+}
+
+.digit-pre {
+  font-size: clamp(18px, 2.5vw, 24px);
+  color: rgba(255,255,255,0.85);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.digit-heading {
+  font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.digit-body {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.btn-outline-white-pill {
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50px;
+  padding: 11px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-main);
+  color: #fff;
+  background: transparent;
+  transition: all var(--transition);
+}
+.btn-outline-white-pill:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: #fff;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.digit-right {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.digit-woman-img {
+  width: 100%;
+  max-width: 480px;
+  display: block;
+  border-radius: 8px 8px 0 0;
+  filter: grayscale(0.2) contrast(1.05);
+  transition: filter var(--transition);
+}
+.digit-woman-img:hover { filter: grayscale(0) contrast(1); }
+
+.latest-section {
+  padding: 90px 0 80px;
+  background: #fff;
+}
+
+.latest-heading {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+  color: var(--clr-navy);
+}
+.latest-heading strong {
+  font-weight: 800;
+  color: var(--clr-navy);
+}
+.filter-btn {
+  border-radius: 50px;
+  padding: 9px 20px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid #ccc;
+  background: transparent;
+  color: var(--clr-navy);
+}
+.filter-btn.active {
+  background: var(--clr-teal);
+  border-color: var(--clr-teal);
+  color: #fff;
+}
+.filter-btn.outline:hover {
+  border-color: var(--clr-teal);
+  color: var(--clr-teal);
+}
+
+/* News Cards */
+.news-card {
+  background: #f0f7fc;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.news-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(26,48,96,0.12);
+}
+
+.news-thumb-wrap { height: 200px; overflow: hidden; }
+.news-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.news-card:hover .news-thumb { transform: scale(1.04); }
+
+.news-thumb-sky { background: #87ceeb; }
+.news-thumb-cream { background: #f5f0e8; }
+
+.news-body-wrap { padding: 20px 18px 22px; }
+
+.news-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--clr-navy);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.news-meta {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dot-blue-sm {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--clr-navy-mid);
+  border-radius: 50%;
+}
+
+.news-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.news-tag {
+  background: #fff;
+  border: 1px solid #d0dcea;
+  border-radius: 50px;
+  padding: 3px 12px;
+  font-size: 11px;
+  color: #555;
+  font-weight: 500;
+}
+
+.supporters-section {
+  padding: 80px 0;
+  background: #fff;
+  border-top: 1px solid #e8eef5;
+}
+
+.supporters-heading {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+  color: var(--clr-navy);
+}
+.supporters-heading strong {
+  font-weight: 800;
+  color: var(--clr-navy);
+}
+
+.supporter-logo-item {
+  opacity: 0.55;
+  transition: opacity var(--transition);
+}
+.supporter-logo-item:hover { opacity: 0.85; }
+
+.sup-logo-text {
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.co-develop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.co-icon {
+  font-size: 26px;
+  font-weight: 900;
+  color: #888;
+  font-style: italic;
+}
+.co-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #888;
+  border-top: 1px solid #aaa;
+  padding-top: 2px;
+  margin-top: 1px;
+}
+
+.gates {
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: 0.5px;
+}
+
+.tata {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.global-fund {
+  font-size: 12px;
+  font-weight: 700;
+  color: #777;
+  letter-spacing: 0.5px;
+}
+.gf-icon { font-size: 20px; }
+
+.nilekani {
+  font-size: 12px;
+  color: #777;
+  font-weight: 600;
+}
+.nilekani small { font-weight: 400; font-size: 10px; }
+
+.site-footer { font-family: var(--font-main); }
+
+.footer-main {
+  background: var(--clr-footer-bg);
+  padding: 70px 0 50px;
+}
+
+/* Footer brand */
+.footer-brand { display: flex; align-items: baseline; gap: 0; flex-wrap: wrap; }
+
+.brand-e-footer {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--clr-orange);
+}
+.brand-gov-footer {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--clr-navy);
+}
+.brand-sub-footer {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--clr-navy);
+  width: 100%;
+  margin-top: -4px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-top: 12px;
+  margin-bottom: 0;
+  max-width: 260px;
+}
+
+.social-icons { display: flex; gap: 10px; }
+
+.social-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #aac0d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-navy);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+.social-icon-circle:hover {
+  background: var(--clr-navy);
+  border-color: var(--clr-navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-col-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clr-navy);
+  margin-bottom: 22px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li { margin-bottom: 14px; }
+.footer-links a {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--clr-teal); }
+
+.footer-subscribe-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.subscribe-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid #ccdaea;
+  max-width: 320px;
+}
+
+.subscribe-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 18px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+}
+
+.subscribe-btn {
+  background: var(--clr-orange);
+  border: none;
+  color: #fff;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  margin: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition), transform var(--transition);
+}
+.subscribe-btn:hover {
+  background: #e06b0a;
+  transform: scale(1.06);
+}
+
+/* Footer bottom bar */
+.footer-bottom {
+  background: #1565c0;
+  padding: 16px 0;
+}
+
+.footer-copy {
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-bottom-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color var(--transition);
+}
+.footer-bottom-links a:hover { color: #fff; }
+@media (max-width: 991px) {
+  .hero-img-col { display: none; }
+  .hero-text-col { padding-bottom: 40px; text-align: center; }
+  .hero-btns { justify-content: center; display: flex; }
+
+  .bold-card-wrap { padding: 30px 20px; }
+  .bold-left { margin-bottom: 32px; }
+
+  .digit-right { display: none; }
+  .digit-left { padding-bottom: 50px; }
+}
+
+@media (max-width: 767px) {
+  .stats-banner { padding: 50px 0 40px; }
+  .stat-big-num { font-size: 42px; }
+
+  .bold-tabs { max-width: 100%; }
+
+  .sustain-body br { display: none; }
+
+  .footer-main { padding: 50px 0 30px; }
+
+  .footer-bottom { padding: 14px 0; }
+  .footer-bottom .d-flex { flex-direction: column; gap: 10px; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+
+  .supporters-logos { gap: 28px; }
+}
+
+@media (max-width: 575px) {
+  .hero-pre { font-size: 20px; }
+  .hero-bold { font-size: 32px; }
+
+  .latest-filters { gap: 8px; }
+  .filter-btn { padding: 7px 14px; font-size: 12px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container-xl d-flex justify-content-end align-items-center gap-4">
+      <a href="#" class="top-link">Events</a>
+      <a href="#" class="top-link">Contact us</a>
+      <div class="lang-selector">
+        <span class="flag">🇬🇧</span> ENG <i class="fa fa-caret-down ms-1"></i>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" id="mainNav">
+      <div class="container-xl">
+        <a class="navbar-brand" href="#">
+          <div class="brand-logo">
+            <span class="brand-e">e</span><span class="brand-gov">GOV</span>
+            <div class="brand-sub">FOUNDATION</div>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+          <ul class="navbar-nav align-items-center gap-1">
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-dd" href="#">About Us <i class="fa fa-chevron-down nav-arrow"></i></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-dd" href="#">Areas of work <i class="fa fa-chevron-down nav-arrow"></i></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-dd" href="#">Products &amp; Solutions <i class="fa fa-chevron-down nav-arrow"></i></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-dd" href="#">Our Platform <i class="fa fa-chevron-down nav-arrow"></i></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-dd" href="#">Ecosystem <i class="fa fa-chevron-down nav-arrow"></i></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-dd" href="#">Resources <i class="fa fa-chevron-down nav-arrow"></i></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-search-icon" href="#"><i class="fa fa-search"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-wrap" id="hero">
+    <div class="container-xl">
+      <div class="row align-items-center hero-inner">
+        <div class="col-lg-6 col-md-7 hero-text-col">
+          <p class="hero-pre">20 years of digital transformation in<br>public service delivery</p>
+          <h1 class="hero-bold">It's possible.</h1>
+          <p class="hero-desc">
+            Catalysts. Ecosystem enablers. Problem Solvers.<br>
+            At eGov, we're driven by the power of open digital<br>
+            infrastructure and ecosystems to enable<br>
+            governments deliver accessible, inclusive and<br>
+            transparent services to every citizen.
+          </p>
+          <div class="hero-btns mt-4">
+            <a href="#" class="btn btn-teal me-3">Our Approach</a>
+            <a href="#" class="btn btn-outline-dark-circle">Our Impact</a>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-5 hero-img-col">
+          <div class="hero-img-wrap">
+            <div class="hero-blue-wave"></div>
+            <!-- <img src="https://placehold.co/620x480/e8f4fc/2d5b8c?text=Citizens+Using+Digital+Services" alt="Citizens" class="hero-people-img" /> -->
+            <img src="./images/banner_image.png" alt="Citizens" class="hero-people-img" />
+            <div class="hero-birds">
+              <span class="bird b1"></span>
+              <span class="bird b2"></span>
+              <span class="bird b3"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-banner" id="stats">
+    <div class="container-xl">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h2 class="stat-big-num">1,000,000,100+</h2>
+        </div>
+        <div class="col-lg-6">
+          <p class="stat-caption">Citizens availing public services through eGov's<br>Digital Public Goods (DPG)</p>
+        </div>
+      </div>
+      <div class="row mt-5">
+        <div class="col-6 col-md-3">
+          <p class="stat-sub-num">1.1 Billion+</p>
+          <p class="stat-sub-label">Public services delivered</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="stat-sub-num">50+ partners</p>
+          <p class="stat-sub-label">From technology,<br>governments and NGOs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bold-section" id="approaches">
+    <div class="container-xl">
+      <div class="bold-card-wrap">
+        <div class="row align-items-stretch">
+          <div class="col-lg-5 bold-left">
+            <p class="bold-pre">Big problems need</p>
+            <h2 class="bold-heading">bold approaches</h2>
+            <div class="bold-tabs mt-4">
+              <button class="bold-tab active">Public Health</button>
+              <button class="bold-tab">Public Finance</button>
+              <button class="bold-tab">Local Governance</button>
+              <button class="bold-tab">Water &amp; Sanitation</button>
+            </div>
+          </div>
+          <div class="col-lg-7 bold-right">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="impact-card impact-teal">
+                  <div class="impact-num">210+</div>
+                  <p class="impact-desc">cities LIVE with 10BedICU across India</p>
+                  <a href="#" class="btn btn-white-pill mt-2">Read More</a>
+                  <div class="impact-img-wrap">
+                    <!-- <img src="https://placehold.co/220x160/2ab5b2/ffffff?text=ICU+Equipment" alt="ICU" class="impact-img" /> -->
+                      <img src="./images/bed_vacination.jpeg" alt="ICU" class="impact-img" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="impact-card impact-blue">
+                  <div class="impact-num">2 Bn</div>
+                  <p class="impact-desc">COVID-19 vaccination certificates issued</p>
+                  <a href="#" class="btn btn-white-pill mt-2">Read More</a>
+                  <div class="impact-img-wrap">
+                    <!-- <img src="https://placehold.co/220x160/1565c0/ffffff?text=Vaccination" alt="Vaccination" class="impact-img" /> -->
+                    <img src="./images/vacination.jpeg" alt="Vaccination" class="impact-img" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sustain-section" id="sustain">
+    <div class="container-xl text-center">
+      <p class="sustain-pre">20 years of reimagining for citizens and</p>
+      <h2 class="sustain-heading">sustaining change</h2>
+      <p class="sustain-body">
+        Technology is powerful, but is only one piece of the puzzle, when it comes to enhancing the<br>
+        quality of life for every citizen. To have sustainable impact at scale, the collective energy of<br>
+        local networks to solve local problems needs to be tapped into. Our partners &amp; networks<br>
+        bring this collective energy to life. The ecosystem already exists; our task is to facilitate and<br>
+        amplify their efforts. For 20 years, we've been turning small steps into lasting, meaningful<br>
+        change, so that no citizen is left behind.
+      </p>
+      <div class="row justify-content-center g-4 mt-4">
+        <div class="col-md-4">
+          <div class="video-card">
+            <!-- <img src="https://placehold.co/380x220/e8e8e8/555555?text=Video+Thumbnail" alt="Leveraging Technology" class="video-thumb" /> -->
+            <img src="./images/men1.jpeg" alt="Leveraging Technology" class="video-thumb" />
+            <div class="video-quote">
+              <span class="quote-marks">"</span>
+              Leveraging technology for sustainable development"
+            </div>
+            <button class="play-btn"><i class="fa fa-play"></i></button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="video-card">
+            <img src="./images/men2.jpeg" alt="Digitising Civic Services" class="video-thumb" />
+            <div class="video-quote">
+              <span class="quote-marks">"</span>
+              Digitising civic services for better life"
+            </div>
+            <button class="play-btn"><i class="fa fa-play"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5">
+        <a href="#" class="btn btn-outline-about">About Us</a>
+      </div>
+    </div>
+  </section>
+  <section class="digit-section" id="digit">
+    <div class="container-xl">
+      <div class="row align-items-center">
+        <div class="col-lg-6 digit-left">
+          <div class="digit-logo-wrap mb-3">
+            <span class="digit-dots">
+              <span class="dot dot-orange"></span>
+              <span class="dot dot-green"></span>
+              <span class="dot dot-blue"></span>
+              <span class="dot dot-red"></span>
+            </span>
+            <span class="digit-title-text">DIGIT</span>
+            <div class="digit-sub-text">by eGov Foundation</div>
+          </div>
+          <p class="digit-pre">Our open source</p>
+          <h2 class="digit-heading">technology–for–good<br>platform</h2>
+          <p class="digit-body">
+            DIGIT, short for Digital Infrastructure for Governance, Inclusion and Transformation is eGov's open-source platform with reusable building blocks and shared data registries that can be used to build solutions in multiple sectors.
+          </p>
+          <a href="#" class="btn btn-outline-white-pill mt-3">Explore the platform</a>
+        </div>
+        <div class="col-lg-6 digit-right">
+          <!-- <img src="https://placehold.co/520x460/1a3060/4a90d9?text=Woman+with+Phone" alt="Woman using phone" class="digit-woman-img" /> -->
+          <img src="./images/women.png" alt="Woman using phone" class="digit-woman-img" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="latest-section" id="latest">
+    <div class="container-xl">
+      <h2 class="latest-heading">Latest at <strong>eGov</strong></h2>
+      <div class="latest-filters d-flex flex-wrap gap-2 mt-4 mb-5">
+        <button class="filter-btn active">What's New</button>
+        <button class="filter-btn outline">Articles</button>
+        <button class="filter-btn outline">Whitepapers</button>
+        <button class="filter-btn outline">Case Studies</button>
+        <button class="filter-btn outline">Strategy Papers</button>
+        <button class="filter-btn outline">News &amp; Media</button>
+        <button class="filter-btn outline">Videos</button>
+        <button class="filter-btn outline">Newsletter</button>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="news-card">
+            <div class="news-thumb-wrap">
+              <!-- <img src="https://placehold.co/400x220/c8a87a/ffffff?text=Urban+Digital" alt="State-led Urban Digital Transformation" class="news-thumb" /> -->
+              <img src="./images/metting.jpeg" alt="State-led Urban Digital Transformation" class="news-thumb" />
+            </div>
+            <div class="news-body-wrap">
+              <h5 class="news-title">State-led Urban Digital Transformation</h5>
+              <div class="news-meta">
+                <span class="dot-blue-sm"></span> Mathews P Joseph &nbsp;+2 More &nbsp;&nbsp;
+                <span class="dot-blue-sm"></span> 13 Mar 2026
+              </div>
+              <div class="news-tags mt-2">
+                <span class="news-tag">Odisha</span>
+                <span class="news-tag">Kerala</span>
+                <span class="news-tag">Local Governance</span>
+                <span class="news-tag">Andhra Pradesh</span>
+                <span class="news-tag">Punjab</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="news-card">
+            <div class="news-thumb-wrap news-thumb-sky">
+              <img src="./images/3members.jpeg" alt="DOT Newsletter" class="news-thumb" />
+            </div>
+            <div class="news-body-wrap">
+              <h5 class="news-title">DOT – A DIGIT QUARTERLY NEWSLETTER</h5>
+              <div class="news-meta">
+                <span class="dot-blue-sm"></span> eGov Foundation &nbsp;+2 More &nbsp;&nbsp;
+                <span class="dot-blue-sm"></span> 20 Jan 2026
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="news-card">
+            <div class="news-thumb-wrap news-thumb-cream">
+              <img src="./images/hd_mett.jpeg" alt="DOT 2025 Top Stories" class="news-thumb" />
+            </div>
+            <div class="news-body-wrap">
+              <h5 class="news-title">DOT 2025 | TOP STORIES OF PARTNERSHIPS &amp; IMPACT</h5>
+              <div class="news-meta">
+                <span class="dot-blue-sm"></span> eGov Foundation &nbsp;+2 More &nbsp;&nbsp;
+                <span class="dot-blue-sm"></span> 30 Dec 2025
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5">
+        <a href="#" class="btn btn-teal">See all</a>
+      </div>
+    </div>
+  </section>
+  <section class="supporters-section" id="supporters">
+    <div class="container-xl">
+      <h2 class="supporters-heading">Our <strong>Supporters</strong></h2>
+      <div class="supporters-logos d-flex flex-wrap justify-content-center align-items-center gap-5 mt-5">
+        <div class="supporter-logo-item">
+          <div class="sup-logo-text co-develop">
+            <span class="co-icon">co</span>
+            <span class="co-label">CO-DEVELOP</span>
+          </div>
+        </div>
+        <div class="supporter-logo-item">
+          <div class="sup-logo-text gates">BILL &amp; MELINDA<br>GATES <em>foundation</em></div>
+        </div>
+        <div class="supporter-logo-item">
+          <div class="sup-logo-text tata">TATA TRUSTS</div>
+        </div>
+        <div class="supporter-logo-item">
+          <div class="sup-logo-text global-fund">
+            <span class="gf-icon">⟳</span> THE<br>GLOBAL<br>FUND
+          </div>
+        </div>
+        <div class="supporter-logo-item">
+          <div class="sup-logo-text nilekani">N | NANDAN<br>NILEKANI<br><small>philanthropies</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer" id="footer">
+    <div class="footer-main">
+      <div class="container-xl">
+        <div class="row g-5">
+          <div class="col-lg-3 col-md-6">
+            <div class="footer-brand mb-3">
+              <span class="brand-e-footer">e</span><span class="brand-gov-footer">GOV</span>
+              <div class="brand-sub-footer">FOUNDATION</div>
+            </div>
+            <p class="footer-tagline">Catalysing digital transformation in public service delivery at speed &amp; scale.</p>
+            <div class="social-icons mt-4">
+              <a href="#" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon-circle"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" class="social-icon-circle"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-5 col-md-6">
+            <h6 class="footer-col-heading">Useful Links</h6>
+            <div class="row">
+              <div class="col-6">
+                <ul class="footer-links">
+                  <li><a href="#">Home</a></li>
+                  <li><a href="#">Our Impact</a></li>
+                  <li><a href="#">DIGIT Sandbox</a></li>
+                </ul>
+              </div>
+              <div class="col-6">
+                <ul class="footer-links">
+                  <li><a href="#">Our People</a></li>
+                  <li><a href="#">Financials</a></li>
+                  <li><a href="#">Contact Us</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <h6 class="footer-col-heading">Subscribe Now</h6>
+            <p class="footer-subscribe-text">Receive regular updates of our monthly newsletter DOT – in your inbox.</p>
+            <div class="subscribe-input-wrap">
+              <input type="email" placeholder="Enter Your Email" class="subscribe-input" />
+              <button class="subscribe-btn"><i class="fa fa-envelope"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container-xl d-flex flex-wrap justify-content-between align-items-center">
+        <span class="footer-copy">©2024. eGov. All Rights Reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms and Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.querySelectorAll('.bold-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.bold-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('mainNav');
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('outline');
+        });
+        this.classList.add('active');
+        this.classList.remove('outline');
+      });
+    });
+  </script>
+</body>
+</html>
